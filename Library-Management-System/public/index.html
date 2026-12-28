@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Manage books, members, and borrowing records with Library Management System." />
+  <title>Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-icon">▤</span><span>Libra<span class="brand-light">ry</span><small>MANAGEMENT SYSTEM</small></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-link active" data-page="dashboard"><span>◫</span> Dashboard</button>
+      <button class="nav-link" data-page="books"><span>▤</span> Books</button>
+      <button class="nav-link" data-page="members"><span>♙</span> Members</button>
+      <button class="nav-link" data-page="loans"><span>⇄</span> Issue & Return</button>
+      <div class="sidebar-bottom"><div class="avatar">L</div><div><strong>Library Admin</strong><small>Administrator</small></div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">LIBRARY OVERVIEW</p><h1 id="page-title">Dashboard</h1></div>
+        <div class="top-actions"><span class="today" id="today"></span><button class="primary-btn" id="quick-add">＋ Add new book</button></div>
+      </header>
+
+      <section class="page active" id="dashboard-page">
+        <div class="welcome-card"><div><p class="eyebrow light">YOUR LIBRARY AT A GLANCE</p><h2>A good book is a<br>great companion.</h2><p>Keep your collection organized and your readers connected.</p></div><div class="book-art" aria-hidden="true">▤</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">▤</span><p>Total books</p><strong id="stat-books">0</strong><small>Books in collection</small></article>
+          <article class="stat-card"><span class="stat-icon blue">♙</span><p>Registered members</p><strong id="stat-members">0</strong><small>Active library members</small></article>
+          <article class="stat-card"><span class="stat-icon green">⇄</span><p>Books issued</p><strong id="stat-loans">0</strong><small>Currently borrowed</small></article>
+          <article class="stat-card"><span class="stat-icon orange">◷</span><p>Overdue books</p><strong id="stat-overdue">0</strong><small>Past their due date</small></article>
+        </div>
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>Latest borrowing records</h3></div><button class="text-btn" data-goto="loans">View all →</button></div><div id="recent-loans" class="table-wrap"></div></div>
+      </section>
+
+      <section class="page" id="books-page">
+        <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Books catalogue</h2><p class="muted">Add, edit, search and organize your books.</p></div><button class="primary-btn" id="add-book">＋ Add book</button></div>
+        <div class="toolbar"><input id="book-search" type="search" placeholder="Search by title, author, ISBN or category..."></div>
+        <div class="panel"><div id="books-table" class="table-wrap"></div></div>
+      </section>
+
+      <section class="page" id="members-page">
+        <div class="section-heading"><div><p class="eyebrow">READER DIRECTORY</p><h2>Library members</h2><p class="muted">Keep track of your registered readers.</p></div><button class="primary-btn" id="add-member">＋ Add member</button></div>
+        <div class="toolbar"><input id="member-search" type="search" placeholder="Search members by name or email..."></div>
+        <div class="panel"><div id="members-table" class="table-wrap"></div></div>
+      </section>
+
+      <section class="page" id="loans-page">
+        <div class="section-heading"><div><p class="eyebrow">CIRCULATION DESK</p><h2>Issue & return</h2><p class="muted">Manage book borrowing and returns.</p></div><button class="primary-btn" id="issue-book">＋ Issue a book</button></div>
+        <div class="panel"><div id="loans-table" class="table-wrap"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="book-dialog" class="modal">
+    <form id="book-form" class="modal-form">
+      <div class="modal-heading"><div><p class="eyebrow">COLLECTION</p><h2 id="book-dialog-title">Add a book</h2></div><button type="button" class="close-btn" data-close>×</button></div>
+      <input type="hidden" id="book-id">
+      <label>Book title<input id="book-title" required maxlength="150" placeholder="e.g. The Great Gatsby"></label>
+      <label>Author<input id="book-author" required maxlength="120" placeholder="Author name"></label>
+      <div class="form-row"><label>ISBN<input id="book-isbn" maxlength="40" placeholder="Optional"></label><label>Category<input id="book-category" maxlength="60" placeholder="Fiction"></label></div>
+      <label>Total copies<input id="book-copies" type="number" min="1" step="1" value="1" required></label>
+      <p class="form-error" id="book-error"></p><button class="primary-btn full-btn" type="submit">Save book</button>
+    </form>
+  </dialog>
+
+  <dialog id="member-dialog" class="modal">
+    <form id="member-form" class="modal-form">
+      <div class="modal-heading"><div><p class="eyebrow">READER DIRECTORY</p><h2>Add a member</h2></div><button type="button" class="close-btn" data-close>×</button></div>
+      <label>Full name<input id="member-name" required maxlength="120" placeholder="Member name"></label>
+      <label>Email<input id="member-email" type="email" placeholder="name@example.com"></label>
+      <label>Phone<input id="member-phone" maxlength="30" placeholder="Phone number"></label>
+      <p class="form-error" id="member-error"></p><button class="primary-btn full-btn" type="submit">Save member</button>
+    </form>
+  </dialog>
+
+  <dialog id="loan-dialog" class="modal">
+    <form id="loan-form" class="modal-form">
+      <div class="modal-heading"><div><p class="eyebrow">CIRCULATION DESK</p><h2>Issue a book</h2></div><button type="button" class="close-btn" data-close>×</button></div>
+      <label>Select book<select id="loan-book" required></select></label>
+      <label>Select member<select id="loan-member" required></select></label>
+      <label>Due date<input id="loan-due" type="date" required></label>
+      <p class="form-error" id="loan-error"></p><button class="primary-btn full-btn" type="submit">Confirm issue</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
